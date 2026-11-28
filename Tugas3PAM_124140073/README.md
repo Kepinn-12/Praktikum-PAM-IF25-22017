@@ -8,4 +8,4 @@ Aplikasi profil interaktif yang dibangun menggunakan Compose Multiplatform denga
 
 ## Screenshot Aplikasi
 ![Tampilan Awal](screenshots/Screenshot1.png)  
-![Tampilan Info Kontak Terbuka](screenshots/Screenshot2.png)
+![Tampilan Contact Terbuka](screenshots/Screenshot2.png)
