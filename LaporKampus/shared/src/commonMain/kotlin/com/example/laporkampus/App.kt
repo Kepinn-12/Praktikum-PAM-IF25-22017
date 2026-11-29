@@ -5,12 +5,16 @@ import Model.StatusLaporan
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -20,34 +24,32 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import data.PenyimpananLaporan
+import nav.DetailViewModel
+import nav.RuteAsisten
 import nav.RuteBeranda
+import nav.RuteDetail
+import nav.RuteForm
+import nav.RuteProfil
 import nav.TAB
 import nav.Tab
 import nav.pindahTab
 import ui.DaftarLaporan
 import ui.FormLaporanScreen
+import ui.LayarDetail
 
 
-
-
-val contoh = listOf(
-    Laporan(1, "AC Rusak", "GKU 2", null),
-    Laporan(2, "Proyektor Mati", "GKU 2", null),
-    Laporan(3, "Keran Bocor", "GKU 2", null),
-)
-
-val banyak = List(200) { i ->
-    Laporan (i, "Laporan $i", "Lokasi $i", null, StatusLaporan.baru)
-
-}
 @Composable
 @Preview
 fun App() = MaterialTheme {
@@ -60,6 +62,8 @@ fun App() = MaterialTheme {
         }
         if (diForm) FormLaporanScreen(selesai = { diForm = false }) else DaftarLaporan(daftar, onPilih = { })
     }
+
+    LaporKampusApp()
 
 }
 
@@ -83,7 +87,26 @@ fun LaporKampusApp() {
             nav,
             startDestination = RuteBeranda,
             modifier = Modifier.padding(padding)
-        ) { /* lima rute */ }
+        ) {
+            composable<RuteBeranda> {
+                val daftar by PenyimpananLaporan.daftar.collectAsState()
+                Column {
+                    Button(onClick = { nav.navigate(RuteForm) }) { Text("Lapor") }
+                    DaftarLaporan(daftar, onPilih = { nav.navigate(RuteDetail(it.id)) })
+                }
+            }
+            composable<RuteDetail> { entry ->
+                val id = entry.toRoute<RuteDetail>().id
+                val vm = viewModel { DetailViewModel(id) }
+                val state by vm.uiState.collectAsState()
+                LayarDetail(state, kembali = { nav.popBackStack() })
+            }
+            composable<RuteForm> {
+                FormLaporanScreen(selesai = { nav.popBackStack() })
+            }
+            composable<RuteAsisten> { Text("Asisten") }
+            composable<RuteProfil> { Text("Profil") }
+        }
     }
 }
 
