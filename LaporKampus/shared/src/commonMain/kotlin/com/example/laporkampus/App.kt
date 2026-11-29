@@ -19,7 +19,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import data.PenyimpananLaporan
+import nav.RuteBeranda
+import nav.RuteDetail
+import nav.RuteForm
 import ui.DaftarLaporan
 import ui.FormLaporanScreen
 import ui.SapaanPelapor
@@ -39,13 +46,18 @@ val banyak = List(200) { i ->
 @Composable
 @Preview
 fun App() = MaterialTheme {
-    var diForm by remember { mutableStateOf(false) }
-    val daftar by PenyimpananLaporan.daftar.collectAsState()
-    Column( Modifier.padding(16.dp).safeDrawingPadding()
-    ) {
-        Button(onClick = { diForm = !diForm }) {
-            Text(if (diForm) "Lihat daftar" else "Lapor")
+    val nav = rememberNavController()
+    NavHost(navController = nav, startDestination = RuteBeranda) {
+        composable<RuteBeranda> {
+            LayarDaftar(
+                bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
+                bukaForm = { nav.navigate(RuteForm) }
+            )
         }
-        if (diForm) FormLaporanScreen() else DaftarLaporan(daftar, onPilih = { })
+        composable<RuteDetail> { entry ->
+            val rute: RuteDetail = entry.toRoute()
+            LayarDetail(id = rute.id, kembali = { nav.popBackStack() })
+        }
+        composable <RuteForm>{ FormLaporanScreen(selesai = {nav.popBackStack()}) }
     }
 }
