@@ -2,6 +2,7 @@ package com.example.laporkampus
 
 import Model.Laporan
 import Model.StatusLaporan
+import Profile.ProfileScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -105,7 +106,7 @@ fun LaporKampusApp() {
                 FormLaporanScreen(selesai = { nav.popBackStack() })
             }
             composable<RuteAsisten> { Text("Asisten") }
-            composable<RuteProfil> { Text("Profil") }
+            composable<RuteProfil> { ProfileScreen() }
         }
     }
 }
