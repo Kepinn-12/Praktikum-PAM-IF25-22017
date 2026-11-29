@@ -6,8 +6,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flow
 
 interface Sumber <T>{
+    suspend fun semua(): List<T>
     suspend fun ambil(id : Int) : T
     fun pantau(id : Int) : Flow<T>
+    suspend fun kirim(baru : T) : T
 }
 
 fun contohLaporan(id : Int) = Laporan(id, "AC Rusak", "GKU 2", null)
