@@ -12,24 +12,29 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import data.PenyimpananLaporan
 import nav.RuteBeranda
-import nav.RuteDetail
-import nav.RuteForm
+import nav.TAB
+import nav.Tab
+import nav.pindahTab
 import ui.DaftarLaporan
 import ui.FormLaporanScreen
-import ui.SapaanPelapor
+
 
 
 
@@ -46,18 +51,39 @@ val banyak = List(200) { i ->
 @Composable
 @Preview
 fun App() = MaterialTheme {
+    var diForm by remember { mutableStateOf(false) }
+    val daftar by PenyimpananLaporan.daftar.collectAsState()
+    Column( Modifier.padding(16.dp).safeDrawingPadding()
+    ) {
+        Button(onClick = { diForm = !diForm }) {
+            Text(if (diForm) "Lihat daftar" else "Lapor")
+        }
+        if (diForm) FormLaporanScreen(selesai = { diForm = false }) else DaftarLaporan(daftar, onPilih = { })
+    }
+
+}
+
+@Composable
+fun LaporKampusApp() {
     val nav = rememberNavController()
-    NavHost(navController = nav, startDestination = RuteBeranda) {
-        composable<RuteBeranda> {
-            LayarDaftar(
-                bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
-                bukaForm = { nav.navigate(RuteForm) }
-            )
+    Scaffold(bottomBar = {
+        NavigationBar {
+            val entry by nav.currentBackStackEntryAsState()
+            TAB.forEach { tab ->
+                NavigationBarItem(
+                    selected = entry?.destination?.hasRoute(tab.rute::class) == true,
+                    onClick = { pindahTab(nav, tab.rute) },
+                    icon = { Icon(tab.ikon, contentDescription = null) },
+                    label = { Text(tab.label) }
+                )
+            }
         }
-        composable<RuteDetail> { entry ->
-            val rute: RuteDetail = entry.toRoute()
-            LayarDetail(id = rute.id, kembali = { nav.popBackStack() })
-        }
-        composable <RuteForm>{ FormLaporanScreen(selesai = {nav.popBackStack()}) }
+    }) { padding ->
+        NavHost(
+            nav,
+            startDestination = RuteBeranda,
+            modifier = Modifier.padding(padding)
+        ) { /* lima rute */ }
     }
 }
+
