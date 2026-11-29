@@ -25,5 +25,5 @@ fun FormLaporan() {
             onValueChange = { lokasi = it }
         )
     }
-    }
+
 }
