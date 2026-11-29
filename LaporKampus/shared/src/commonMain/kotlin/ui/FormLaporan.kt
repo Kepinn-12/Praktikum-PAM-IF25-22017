@@ -7,12 +7,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 
 @Composable
 fun FormLaporan() {
-    var judul by remember { mutableStateOf("") }
-    var lokasi by remember{ mutableStateOf("") }
+    var judul by rememberSaveable { mutableStateOf("") }
+    var lokasi by rememberSaveable { mutableStateOf("") }
     Column {
         Text("Laporan baru")
         TextField(
