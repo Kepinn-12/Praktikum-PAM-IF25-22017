@@ -21,7 +21,6 @@ fun LaporanDto.keLaporan() = Laporan(
     id = id,
     judul = judul,
     lokasi = lokasi,
-    foto = null,
     status = when (status) {
         "Diproses" -> StatusLaporan.Diproses(petugas.orEmpty())
         "selesai" -> StatusLaporan.selesai(petugas.orEmpty())
