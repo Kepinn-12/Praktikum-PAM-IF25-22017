@@ -20,7 +20,7 @@ fun pantauStatus (id : Int) : Flow<StatusLaporan> = flow{
 
 suspend fun ambilLaporan(id: Int): Laporan {
     delay(1000)
-    return Laporan(id, "AC Rusak", "GKU 2", null)
+    return Laporan(id, "AC Rusak", "GKU 2")
 }
 suspend fun ambilRiwayat(id : Int): List<String> {
     delay(800)
