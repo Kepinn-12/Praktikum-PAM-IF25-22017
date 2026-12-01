@@ -37,6 +37,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import data.PenyimpananLaporan
+import data.SumberLaporanPalsu
+import id.ac.itera.laporkampus.db.LaporKampusDb
 import nav.DetailViewModel
 import nav.RuteAsisten
 import nav.RuteBeranda
@@ -52,24 +54,12 @@ import ui.LayarDetail
 
 
 @Composable
-@Preview
-fun App() = MaterialTheme {
-    var diForm by remember { mutableStateOf(false) }
-    val daftar by PenyimpananLaporan.daftar.collectAsState()
-    Column( Modifier.padding(16.dp).safeDrawingPadding()
-    ) {
-        Button(onClick = { diForm = !diForm }) {
-            Text(if (diForm) "Lihat daftar" else "Lapor")
-        }
-        if (diForm) FormLaporanScreen(selesai = { diForm = false }) else DaftarLaporan(daftar, onPilih = { })
-    }
-
-    LaporKampusApp()
-
+fun App(db: LaporKampusDb) = MaterialTheme {
+    LaporKampusApp(db)
 }
 
 @Composable
-fun LaporKampusApp() {
+fun LaporKampusApp(db: LaporKampusDb) {
     val nav = rememberNavController()
     Scaffold(bottomBar = {
         NavigationBar {
@@ -103,7 +93,12 @@ fun LaporKampusApp() {
                 LayarDetail(state, kembali = { nav.popBackStack() })
             }
             composable<RuteForm> {
-                FormLaporanScreen(selesai = { nav.popBackStack() })
+                FormLaporanScreen(
+                    selesai = { nav.popBackStack() },
+                    vm = viewModel {
+                        ui.FormLaporanViewModel(SumberLaporanPalsu(), db.drafQueries)
+                    }
+                )
             }
             composable<RuteAsisten> { Text("Asisten") }
             composable<RuteProfil> { ProfileScreen() }
