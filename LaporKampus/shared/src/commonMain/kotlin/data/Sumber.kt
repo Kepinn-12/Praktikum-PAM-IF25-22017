@@ -12,7 +12,7 @@ interface Sumber <T>{
     suspend fun kirim(baru : T) : T
 }
 
-fun contohLaporan(id : Int) = Laporan(id, "AC Rusak", "GKU 2", null)
+fun contohLaporan(id : Int) = Laporan(id, "AC Rusak", "GKU 2")
 
 class SumberLaporanPalsu : Sumber<Laporan>{
     override suspend fun ambil(id: Int): Laporan {
