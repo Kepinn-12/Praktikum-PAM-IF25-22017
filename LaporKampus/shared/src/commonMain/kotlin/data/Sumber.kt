@@ -22,4 +22,13 @@ class SumberLaporanPalsu : Sumber<Laporan>{
     override fun pantau(id: Int): Flow<Laporan> = flow{
         emit(contohLaporan(id))
     }
+    override suspend fun semua(): List<Laporan> {
+        delay(1000)
+        return listOf(contohLaporan(1))
+    }
+
+    override suspend fun kirim(baru: Laporan): Laporan {
+        delay(1000)
+        return baru
+    }
 }
