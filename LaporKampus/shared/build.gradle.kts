@@ -43,6 +43,9 @@ kotlin {
         }
     }
     sourceSets {
+        iosMain.dependencies {
+            implementation(libs.sqldelight.native.driver)
+        }
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
