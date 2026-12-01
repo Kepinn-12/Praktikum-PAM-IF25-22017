@@ -11,6 +11,4 @@ data class FormLaporanUiState(
         get() = !sedangMengirim &&
                 judul.isNotBlank() &&
                 lokasi.isNotBlank()
-    // benar bila tidak sedang mengirim,
-    // serta judul dan lokasi sudah terisi
 }
