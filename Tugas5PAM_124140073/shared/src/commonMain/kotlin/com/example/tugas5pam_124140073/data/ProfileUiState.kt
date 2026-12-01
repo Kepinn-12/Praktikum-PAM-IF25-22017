@@ -1,4 +1,4 @@
-
+package com.example.tugas5pam_124140073.data
 
 data class ProfileUiState(
     val name: String = "Jhon Kevin H. Tambun",
