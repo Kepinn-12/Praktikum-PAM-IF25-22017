@@ -11,7 +11,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
 
 const val GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
-const val GEMINI_MODEL = "" // isi sesuai daftar model di dokumentasi Gemini
+const val GEMINI_MODEL = "gemini-3.8-flash"
 const val URL_GEMINI = "$GEMINI_BASE_URL/$GEMINI_MODEL:generateContent"
 class AsistenGemini(
     private val client: HttpClient,
