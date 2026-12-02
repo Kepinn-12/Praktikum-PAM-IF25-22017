@@ -72,8 +72,12 @@ kotlin {
             implementation(libs.datastore.preferences.core)
         }
         commonTest.dependencies {
-            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.koin.test)
+            implementation(libs.compose.ui.test)
         }
+
+
         getByName("androidDeviceTest").dependencies {
             implementation(libs.androidx.testRunner)
         }
