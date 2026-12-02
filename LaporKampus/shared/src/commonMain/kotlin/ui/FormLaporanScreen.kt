@@ -13,11 +13,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import platform.rememberAmbilFoto
-
+import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun FormLaporanScreen(
     selesai: () -> Unit,
-    vm: FormLaporanViewModel
+    vm: FormLaporanViewModel = koinViewModel()
 ) {
     val state by vm.uiState.collectAsState()
     val ambilFoto = rememberAmbilFoto { vm.lampiranFoto(it) }
