@@ -127,7 +127,7 @@ fun LaporKampusApp(db: LaporKampusDb, pemberitahu: Pemberitahu) {
                         }
                     },
                     vm = viewModel {
-                        ui.FormLaporanViewModel(sumberLaporan, db.drafQueries)
+                        ui.FormLaporanViewModel(sumberLaporan, ui.PenyimpananDrafSqlDelight(db.drafQueries))
                     }
                 )
             }
