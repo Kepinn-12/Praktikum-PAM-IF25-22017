@@ -1,5 +1,3 @@
-rootProject.name = "LaporKampus"
-
 pluginManagement {
     repositories {
         google {
@@ -13,6 +11,8 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+
+rootProject.name = "LaporKampus"
 
 dependencyResolutionManagement {
     repositories {

@@ -4,24 +4,26 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.platform.LocalContext
+import ai.AsistenGemini
+import data.buatClient
 import data.createDatabase
+import platform.AndroidAppContext
+import platform.PemberitahuAndroid
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        AndroidAppContext.context = applicationContext
+
+        val asisten = AsistenGemini(buatClient(), BuildConfig.GEMINI_API_KEY)
 
         setContent {
-            App(createDatabase(applicationContext))
+            App(
+                db = createDatabase(applicationContext),
+                pemberitahu = PemberitahuAndroid(applicationContext),
+                asisten = asisten
+            )
         }
     }
-}
-
-@Preview
-@Composable
-fun AppAndroidPreview() {
-    App(createDatabase(LocalContext.current))
 }
