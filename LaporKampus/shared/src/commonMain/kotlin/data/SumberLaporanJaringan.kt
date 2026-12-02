@@ -15,7 +15,8 @@ class SumberLaporanJaringan(private val api: LaporanApi) : Sumber<Laporan> {
                 lokasi = baru.lokasi,
                 status = "Baru",
                 petugas = null,
-                catatan = null
+                catatan = null,
+                foto = baru.foto
             )
         ).keLaporan()
 }

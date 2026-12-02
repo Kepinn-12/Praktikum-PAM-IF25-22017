@@ -51,6 +51,8 @@ import nav.RuteProfil
 import nav.TAB
 import nav.Tab
 import nav.pindahTab
+import platform.Pemberitahu
+import platform.PemberitahuKosong
 import ui.DaftarLaporan
 import ui.FormLaporanScreen
 import ui.LayarDetail
@@ -58,12 +60,12 @@ import kotlinx.coroutines.launch
 
 
 @Composable
-fun App(db: LaporKampusDb) = MaterialTheme {
-    LaporKampusApp(db)
+fun App(db: LaporKampusDb, pemberitahu: Pemberitahu = PemberitahuKosong) = MaterialTheme {
+    LaporKampusApp(db, pemberitahu)
 }
 
 @Composable
-fun LaporKampusApp(db: LaporKampusDb) {
+fun LaporKampusApp(db: LaporKampusDb, pemberitahu: Pemberitahu) {
     val nav = rememberNavController()
     val api = remember { LaporanApi(buatClient()) }
     val sumberLaporan = remember(api) { SumberLaporanJaringan(api) }
@@ -83,7 +85,7 @@ fun LaporKampusApp(db: LaporKampusDb) {
     }) { padding ->
         NavHost(
             nav,
-            startDestination = RuteBeranda,
+            startDestination = RuteForm,
             modifier = Modifier.padding(padding)
         ) {
             composable<RuteBeranda> {
@@ -112,13 +114,17 @@ fun LaporKampusApp(db: LaporKampusDb) {
             }
             composable<RuteDetail> { entry ->
                 val id = entry.toRoute<RuteDetail>().id
-                val vm = viewModel { DetailViewModel(id) }
+                val vm = viewModel { DetailViewModel(id, sumberLaporan, pemberitahu) }
                 val state by vm.uiState.collectAsState()
                 LayarDetail(state, kembali = { nav.popBackStack() })
             }
             composable<RuteForm> {
                 FormLaporanScreen(
-                    selesai = { nav.popBackStack() },
+                    selesai = {
+                        nav.navigate(RuteBeranda) {
+                            popUpTo(RuteForm) { inclusive = true }
+                        }
+                    },
                     vm = viewModel {
                         ui.FormLaporanViewModel(sumberLaporan, db.drafQueries)
                     }

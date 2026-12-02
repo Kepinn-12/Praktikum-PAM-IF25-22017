@@ -40,13 +40,16 @@ class FormLaporanViewModel(
     fun ubahLokasi(teks: String) =
         _uiState.update { it.copy(lokasi = teks) }
 
+    fun lampiranFoto(foto: String?) =
+        _uiState.update { it.copy(foto = foto, pesan = null) }
+
     fun kirim() {
         if (!_uiState.value.bisaKirim) return
         viewModelScope.launch {
             _uiState.update { it.copy(sedangMengirim = true) }
             val saatIni = _uiState.value
             try {
-                sumber.kirim(Laporan(0, saatIni.judul, saatIni.lokasi))
+                sumber.kirim(Laporan(0, saatIni.judul, saatIni.lokasi, foto = saatIni.foto))
                 q.hapusDraf()
                 _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim")
             } catch (e: Exception) {
