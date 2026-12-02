@@ -12,19 +12,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import id.ac.itera.laporkampus.db.DrafQueries
-
-
 @OptIn(FlowPreview::class)
 class FormLaporanViewModel(
     private val sumber: Sumber<Laporan>,
-    private val q: DrafQueries
+    private val q: PenyimpananDraf
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState = _uiState.asStateFlow()
 
     init {
-        q.ambilDraf().executeAsOneOrNull()?.let { d ->
+        q.ambilDraf()?.let { d ->
             _uiState.update { it.copy(judul = d.judul, lokasi = d.lokasi) }
         }
         viewModelScope.launch {
