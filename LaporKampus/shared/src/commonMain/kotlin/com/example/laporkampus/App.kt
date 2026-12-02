@@ -42,6 +42,8 @@ import data.SumberLaporanOffline
 import data.SumberLaporanJaringan
 import data.buatClient
 import data.pesanUntuk
+import di.dataModule
+import di.uiModule
 import id.ac.itera.laporkampus.db.LaporKampusDb
 import nav.DetailViewModel
 import nav.RuteAsisten
@@ -62,11 +64,17 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun App(db: LaporKampusDb, pemberitahu: Pemberitahu = PemberitahuKosong,  asisten: AsistenLaporan) = MaterialTheme {
-    LaporKampusApp(db, pemberitahu)
+   KoinAppAplication(application = {
+       modules(dataModule, uiModule)
+   }) {
+       LaporKampusApp(db, pemberitahu)
+   }
 }
 
 @Composable
 fun LaporKampusApp(db: LaporKampusDb, pemberitahu: Pemberitahu) {
+    val client = remember { buatClient() }
+    val sumber = remember { SumberLaporanJaringan(LaporanApi(client)) }
     val nav = rememberNavController()
     val api = remember { LaporanApi(buatClient()) }
     val sumberLaporan = remember(api) { SumberLaporanJaringan(api) }
@@ -115,7 +123,7 @@ fun LaporKampusApp(db: LaporKampusDb, pemberitahu: Pemberitahu) {
             }
             composable<RuteDetail> { entry ->
                 val id = entry.toRoute<RuteDetail>().id
-                val vm = viewModel { DetailViewModel(id, sumberLaporan, pemberitahu) }
+                val vm = viewModel { DetailViewModel(id, sumber, pemberitahu) }
                 val state by vm.uiState.collectAsState()
                 LayarDetail(state, kembali = { nav.popBackStack() })
             }
