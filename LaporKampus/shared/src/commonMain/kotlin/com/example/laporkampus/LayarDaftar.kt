@@ -21,7 +21,9 @@ import ui.DaftarLaporan
 fun LayarDaftar(
     semua: List<Laporan>,
     bukaDetail: (Int) -> Unit,
-    bukaForm: () -> Unit
+    bukaForm: () -> Unit,
+    pesanError: String? = null,
+    muatUlang: (() -> Unit)? = null
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp).safeDrawingPadding(),
@@ -32,6 +34,14 @@ fun LayarDaftar(
         Text("${semua.size} laporan ditemukan", color = Color.Gray)
         Button(onClick = bukaForm, modifier = Modifier.fillMaxWidth()) {
             Text("Buat laporan")
+        }
+        pesanError?.let { pesan ->
+            Text(pesan)
+            muatUlang?.let { aksi ->
+                Button(onClick = aksi, modifier = Modifier.fillMaxWidth()) {
+                    Text("Coba lagi")
+                }
+            }
         }
         DaftarLaporan(
             semua = semua,

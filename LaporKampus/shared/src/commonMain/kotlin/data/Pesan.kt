@@ -12,5 +12,5 @@ fun pesanUntuk(e: Throwable): String = when (e) {
         else "Permintaan ditolak server."
     is ServerResponseException ->
         "Server sedang bermasalah. Coba lagi nanti."
-    else -> "Tidak bisa terhubung. Periksa internet."
+    else -> "Gagal memuat API: ${e.message ?: "periksa BASE_URL dan pastikan server aktif"}"
 }

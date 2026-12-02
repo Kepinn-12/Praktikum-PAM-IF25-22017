@@ -8,8 +8,10 @@ import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 
-const val BASE_URL = "https://..."   // alamat API kelompok, tanpa garis miring di akhir
 
+// Android Emulator mengakses server lokal komputer melalui 10.0.2.2.
+// Ganti dengan URL server API yang valid jika memakai backend lain.
+const val BASE_URL = "http://10.0.2.2:3000"
 class LaporanApi(private val client: HttpClient) {
     suspend fun semua(): List<LaporanDto> =
         client.get("$BASE_URL/laporan").body()

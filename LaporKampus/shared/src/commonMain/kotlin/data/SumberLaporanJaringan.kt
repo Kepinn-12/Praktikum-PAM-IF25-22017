@@ -9,5 +9,13 @@ class SumberLaporanJaringan(private val api: LaporanApi) : Sumber<Laporan> {
     override suspend fun ambil(id: Int) = api.ambil(id).keLaporan()
     override fun pantau(id: Int): Flow<Laporan> = flow { emit(ambil(id)) }
     override suspend fun kirim(baru: Laporan) =
-        api.kirim(LaporanBaruDto(baru.judul, baru.lokasi)).keLaporan()
+        api.kirim(
+            LaporanBaruDto(
+                judul = baru.judul,
+                lokasi = baru.lokasi,
+                status = "Baru",
+                petugas = null,
+                catatan = null
+            )
+        ).keLaporan()
 }

@@ -1,0 +1,28 @@
+{
+  "laporan": [
+    {
+      "id": 1,
+      "judul": "Lampu jalan mati",
+      "lokasi": "Gerbang Utama",
+      "status": "Baru",
+      "petugas": null,
+      "catatan": null
+    },
+    {
+      "id": 2,
+      "judul": "Keran air bocor",
+      "lokasi": "Masjid At-Tanwir",
+      "status": "Diproses",
+      "petugas": "Petugas A",
+      "catatan": null
+    },
+    {
+      "id": 3,
+      "judul": "AC tidak dingin",
+      "lokasi": "Gedung Kuliah Umum 1",
+      "status": "Selesai",
+      "petugas": "Petugas B",
+      "catatan": "AC sudah diperbaiki"
+    }
+  ]
+}

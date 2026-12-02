@@ -17,16 +17,7 @@ class SumberLaporanOffline(
         db.laporanQueries.semua()
             .asFlow()
             .mapToList(Dispatchers.IO)
-            .map { daftar ->
-                daftar.map { row ->
-                    Laporan(
-                        id = row.id.toInt(),
-                        judul = row.judul,
-                        lokasi = row.lokasi,
-                        foto = null
-                    )
-                }
-            }
+            .map { daftar -> daftar.map { it.keLaporan() } }
 
     suspend fun segarkan() {
         val dariServer = api.semua() // bisa gagal

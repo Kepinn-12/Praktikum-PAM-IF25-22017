@@ -3,10 +3,9 @@ package ui
 import Model.Laporan
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import data.PenyimpananLaporan
 import data.Sumber
+import data.pesanUntuk
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -45,13 +44,15 @@ class FormLaporanViewModel(
         if (!_uiState.value.bisaKirim) return
         viewModelScope.launch {
             _uiState.update { it.copy(sedangMengirim = true) }
-            delay(800) // Pertemuan 6: diganti panggilan server
-            _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim")
-            viewModelScope.launch {
-                _uiState.update { it.copy(sedangMengirim = true) }
-                delay(800)
-                PenyimpananLaporan.tambah(_uiState.value.judul, _uiState.value.lokasi)
+            val saatIni = _uiState.value
+            try {
+                sumber.kirim(Laporan(0, saatIni.judul, saatIni.lokasi))
+                q.hapusDraf()
                 _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim")
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(sedangMengirim = false, pesan = pesanUntuk(e))
+                }
             }
         }
     }

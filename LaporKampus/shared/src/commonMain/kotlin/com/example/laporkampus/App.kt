@@ -36,8 +36,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import data.PenyimpananLaporan
-import data.SumberLaporanPalsu
+import data.LaporanApi
+import data.SumberLaporanOffline
+import data.SumberLaporanJaringan
+import data.buatClient
+import data.pesanUntuk
 import id.ac.itera.laporkampus.db.LaporKampusDb
 import nav.DetailViewModel
 import nav.RuteAsisten
@@ -51,6 +54,7 @@ import nav.pindahTab
 import ui.DaftarLaporan
 import ui.FormLaporanScreen
 import ui.LayarDetail
+import kotlinx.coroutines.launch
 
 
 @Composable
@@ -61,6 +65,9 @@ fun App(db: LaporKampusDb) = MaterialTheme {
 @Composable
 fun LaporKampusApp(db: LaporKampusDb) {
     val nav = rememberNavController()
+    val api = remember { LaporanApi(buatClient()) }
+    val sumberLaporan = remember(api) { SumberLaporanJaringan(api) }
+    val sumberOffline = remember(db, api) { SumberLaporanOffline(db, api) }
     Scaffold(bottomBar = {
         NavigationBar {
             val entry by nav.currentBackStackEntryAsState()
@@ -80,11 +87,28 @@ fun LaporKampusApp(db: LaporKampusDb) {
             modifier = Modifier.padding(padding)
         ) {
             composable<RuteBeranda> {
-                val daftar by PenyimpananLaporan.daftar.collectAsState()
-                Column {
-                    Button(onClick = { nav.navigate(RuteForm) }) { Text("Lapor") }
-                    DaftarLaporan(daftar, onPilih = { nav.navigate(RuteDetail(it.id)) })
+                val aliranLaporan = remember(sumberOffline) { sumberOffline.pantauSemua() }
+                val daftar by aliranLaporan.collectAsState(initial = emptyList())
+                var pesanError by remember { mutableStateOf<String?>(null) }
+                val scope = rememberCoroutineScope()
+                val muatUlang: () -> Unit = {
+                    scope.launch {
+                        pesanError = null
+                        try {
+                            sumberOffline.segarkan()
+                        } catch (e: Exception) {
+                            pesanError = pesanUntuk(e)
+                        }
+                    }
                 }
+                LaunchedEffect(sumberOffline) { muatUlang() }
+                LayarDaftar(
+                    semua = daftar,
+                    bukaDetail = { nav.navigate(RuteDetail(it)) },
+                    bukaForm = { nav.navigate(RuteForm) },
+                    pesanError = pesanError,
+                    muatUlang = muatUlang
+                )
             }
             composable<RuteDetail> { entry ->
                 val id = entry.toRoute<RuteDetail>().id
@@ -96,7 +120,7 @@ fun LaporKampusApp(db: LaporKampusDb) {
                 FormLaporanScreen(
                     selesai = { nav.popBackStack() },
                     vm = viewModel {
-                        ui.FormLaporanViewModel(SumberLaporanPalsu(), db.drafQueries)
+                        ui.FormLaporanViewModel(sumberLaporan, db.drafQueries)
                     }
                 )
             }

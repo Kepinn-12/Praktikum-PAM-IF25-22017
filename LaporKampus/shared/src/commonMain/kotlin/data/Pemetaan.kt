@@ -9,9 +9,9 @@ fun LaporanEntity.keLaporan() = Laporan(
     judul = judul,
     lokasi = lokasi,
     foto = null,
-    status = when (status) {
-        "Diproses" -> StatusLaporan.Diproses(petugas.orEmpty())
-        "Selesai" -> StatusLaporan.selesai("sudah selesai")
+    status = when (status.lowercase()) {
+        "diproses" -> StatusLaporan.Diproses(petugas.orEmpty())
+        "selesai" -> StatusLaporan.selesai("sudah selesai")
         else -> StatusLaporan.baru
     }
 )

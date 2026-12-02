@@ -15,15 +15,21 @@ data class LaporanDto(
 )
 
 @Serializable
-data class LaporanBaruDto(val judul: String, val lokasi: String)
+data class LaporanBaruDto(
+    val judul: String,
+    val lokasi: String,
+    val status: String,
+    val petugas: String?,
+    val catatan: String?
+)
 
 fun LaporanDto.keLaporan() = Laporan(
     id = id,
     judul = judul,
     lokasi = lokasi,
-    status = when (status) {
-        "Diproses" -> StatusLaporan.Diproses(petugas.orEmpty())
-        "selesai" -> StatusLaporan.selesai(petugas.orEmpty())
+    status = when (status.lowercase()) {
+        "diproses" -> StatusLaporan.Diproses(petugas.orEmpty())
+        "selesai" -> StatusLaporan.selesai(catatan ?: petugas.orEmpty())
         else -> StatusLaporan.baru
 
     }
