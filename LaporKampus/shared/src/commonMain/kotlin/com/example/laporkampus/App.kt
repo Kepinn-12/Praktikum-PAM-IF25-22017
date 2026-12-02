@@ -3,6 +3,7 @@ package com.example.laporkampus
 import Model.Laporan
 import Model.StatusLaporan
 import Profile.ProfileScreen
+import ai.AsistenLaporan
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -60,7 +61,7 @@ import kotlinx.coroutines.launch
 
 
 @Composable
-fun App(db: LaporKampusDb, pemberitahu: Pemberitahu = PemberitahuKosong) = MaterialTheme {
+fun App(db: LaporKampusDb, pemberitahu: Pemberitahu = PemberitahuKosong,  asisten: AsistenLaporan) = MaterialTheme {
     LaporKampusApp(db, pemberitahu)
 }
 
@@ -130,7 +131,7 @@ fun LaporKampusApp(db: LaporKampusDb, pemberitahu: Pemberitahu) {
                     }
                 )
             }
-            composable<RuteAsisten> { Text("Asisten") }
+            composable<RuteAsisten> {  }
             composable<RuteProfil> { ProfileScreen() }
         }
     }
