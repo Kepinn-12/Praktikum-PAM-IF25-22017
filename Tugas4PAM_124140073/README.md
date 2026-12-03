@@ -1,31 +1,30 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# Tugas 4 - State Management & MVVM (My Profile App)
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+**Nama Mahasiswa:** Anisah Octa Rohila  
+**NIM:** 123140137
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+## 📋 Deskripsi Proyek
 
-### Running the apps
+Aplikasi profil interaktif yang dibangun menggunakan Compose Multiplatform. Proyek ini mendemonstrasikan penerapan arsitektur Model-View-ViewModel (MVVM), pengelolaan UI State menggunakan StateFlow, dan penerapan State Hoisting untuk membuat komponen UI yang reusable dan stateless.
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+## ✨ Fitur Utama
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+- **MVVM Architecture**: Pemisahan logika bisnis dari UI menggunakan ProfileViewModel dan ProfileUiState data class.
+- **Edit Profile Feature**: Form interaktif untuk mengubah nama dan bio menggunakan konsep State Hoisting pada komponen TextField.
+- **Dark Mode Toggle**: Fitur pergantian tema terang/gelap yang state-nya disimpan dan dikelola dengan aman oleh ViewModel.
 
-### Running tests
+## 🛠️ Tech Stack
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+- Kotlin
+- Compose Multiplatform
+- ViewModel
+- Coroutines/StateFlow
 
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
+## 📸 Screenshots
 
----
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+| Screenshot                                                | Deskripsi |
+|-----------------------------------------------------------|-----------|
+| ![Profile View Awal](screenshots/Screenshot1.png)         | Menampilkan halaman profil awal saat aplikasi baru dibuka. |
+| ![Edit Form](screenshots/Screenshot2.png)                 | Menampilkan form input saat mode edit diaktifkan. |
+| ![Profile View Setelah Edit](screenshots/Screenshot3.png) | Menampilkan perubahan data profil secara real-time setelah disimpan. |
+| ![Dark Mode](screenshots/Screenshot4.png)                 | Menampilkan aplikasi saat switch Dark Mode dihidupkan. |
